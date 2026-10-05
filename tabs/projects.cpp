@@ -32,14 +32,14 @@ Element ProjectDetailPoints(std::string name)
             BulletPoints("Implemented secure user authentication with Passport.js and deployed the application on a serverless architecture using Vercel and Neon for high availability and performance.")
         });
     }
-    else if (name == "Git Gemini Automation Shell Script")
-    {
-        return vbox({
-            BulletPoints("Wrote a shell script that automates git stage commit and push workflow by sending diffs to the Gemini CLI tool to generate context-aware commit messages to the staged files and pushing them."),
-            BulletPoints("Integrated 60-second API timeouts and diff size validation to handle large changesets gracefully with manual fallback options."),
-            BulletPoints("Implemented comprehensive error handling for API timeouts, authentication failures, and network issues with user-friendly troubleshooting messages.")
-        });
-    }
+    // else if (name == "Git Gemini Automation Shell Script")
+    // {
+    //     return vbox({
+    //         BulletPoints("Wrote a shell script that automates git stage commit and push workflow by sending diffs to the Gemini CLI tool to generate context-aware commit messages to the staged files and pushing them."),
+    //         BulletPoints("Integrated 60-second API timeouts and diff size validation to handle large changesets gracefully with manual fallback options."),
+    //         BulletPoints("Implemented comprehensive error handling for API timeouts, authentication failures, and network issues with user-friendly troubleshooting messages.")
+    //     });
+    // }
     else if (name == "CLI Art Generator")
     {
         return vbox({
@@ -115,17 +115,17 @@ Element ProjectDetails(std::string name, std::string date, std::string preview, 
 Element Projects(int proj_tab) {
 
     std::string name, date, preview, src, stack;
-    proj_tab = ((proj_tab % 7) + 7) % 7;
+    proj_tab = ((proj_tab % 6) + 6) % 6;
 
     switch (proj_tab) {
         case 0: name = "NBA Network" ; date = "August 2026" ; preview = "https://nba-network.vercel.app/" ; src = "https://github.com/yogi1308/nba-network" ; stack = "React | Python | Tailwind | Zustand | Graphology | SigmaJS | Network Theory | NetworkX | ForceAtlas2" ; break;
         case 1: name = "Artist Portfolio Platform" ; date = "July 2026" ; preview = "https://teej01.vercel.app/" ; src = "https://github.com/yogi1308/teej" ; stack = "React | TypeScript | Vite | Tailwind CSS | React Router | Motion | Formspree | Stripe | Vercel | PostgreSQL | ExpressJS | Prisma ORM" ; break;
         case 2: name = "Portfolio TUI" ; date = "January 2025" ; preview = "ssh portfolio@shreetejhadge.dev" ; src = "https://github.com/yogi1308/terminal-dot-portfolio-TUI" ; stack = "C++ | CMake | Microsoft Azure | Github Actions" ; break;
         case 3: name = "Basic Google Drive" ; date = "December 2025" ; preview = "https://file-uploader-orpin.vercel.app/" ; src = "https://github.com/yogi1308/basic-google-drive" ; stack = "Node.js | Express | PostgreSQL | Prisma ORM | ejs | Cloudinary" ; break;
-        case 4: name = "Git Gemini Automation Shell Script" ; date = "November 2025" ; preview = "N/A" ; src = "https://github.com/yogi1308/shell-scripts" ; stack = "Bash Script | Gemini API | Git" ; break;
-        case 5: name = "CLI Art Generator" ; date = "November 2025" ; preview = "N/A" ; src = "https://github.com/yogi1308/cli-art" ; stack = "Python | OpenCV | Pillow | Colorama" ; break; 
+        // case 4: name = "Git Gemini Automation Shell Script" ; date = "November 2025" ; preview = "N/A" ; src = "https://github.com/yogi1308/shell-scripts" ; stack = "Bash Script | Gemini API | Git" ; break;
+        case 4: name = "CLI Art Generator" ; date = "November 2025" ; preview = "N/A" ; src = "https://github.com/yogi1308/cli-art" ; stack = "Python | OpenCV | Pillow | Colorama" ; break; 
         // case 6: name = "Resume/CV Builder" ; date = "June 2025" ; preview = "https://sunny-fudge-81c254.netlify.app/" ; src = "https://github.com/yogi1308/cv-application" ; stack = "React.js | HTML | CSS | Vite" ; break; 
-        case 6: name = "Battleship" ; date = "May 2025" ; preview = "https://yogi1308.github.io/battleship/" ; src = "https://github.com/yogi1308/battleship" ; stack = "JavaScript | HTML | CSS | Webpack | Jest | TDD | Babel" ; break; 
+        case 5: name = "Battleship" ; date = "May 2025" ; preview = "https://yogi1308.github.io/battleship/" ; src = "https://github.com/yogi1308/battleship" ; stack = "JavaScript | HTML | CSS | Webpack | Jest | TDD | Babel" ; break; 
     }
 
     std::string my_tabs[] = {
@@ -133,7 +133,7 @@ Element Projects(int proj_tab) {
         "Artist Portfolio Platform", 
         "Portfolio TUI", 
         "Basic Google Drive",
-        "Git Gemini Automation Shell Script", 
+        // "Git Gemini Automation Shell Script", 
         "CLI Art Generator", 
         // "Resume/CV Builder"
         "Battleship"
@@ -141,7 +141,7 @@ Element Projects(int proj_tab) {
 
     return hbox
     ({
-        Sidebar(my_tabs, proj_tab, 7),
+        Sidebar(my_tabs, proj_tab, 6),
         separatorEmpty(),
         separator(),
         separatorEmpty(),
