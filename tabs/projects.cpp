@@ -5,8 +5,24 @@
 
 using namespace ftxui;
 
-Element ProjectDetailPoints(std::string name) 
+Element ProjectDetailPoints(std::string name)
 {
+    if (name == "Chip-8 Emulator") {
+           return vbox({
+               BulletPoints("Built an emulator in C that runs classic CHIP-8 games by recreating the system's memory, registers, and instructions."),
+               BulletPoints("Used raylib to draw the screen, play sound, and read keyboard input."),
+               BulletPoints("Added command-line options for the differences between CHIP-8 versions, so games written for different interpreters run correctly."),
+               BulletPoints("Tested it with standard test programs and played games like Tetris, Pong, and Space Invaders."),
+           });
+    }
+    if (name == "Ray Tracer") {
+           return vbox({
+               BulletPoints("Built a ray tracer in C from scratch, following Peter Shirley's Ray Tracing in One Weekend book and translating its C++ design into C, which simulates how light bounces off of various objects"),
+               BulletPoints("Added matte, metal, and glass materials so the spheres reflect and bend light realistically."),
+               BulletPoints("Added a movable camera with a depth-of-field blur, and smoothed jagged edges by averaging several samples per pixel."),
+               BulletPoints("Rendered a scene of about 480 random spheres at 800×450 resolution."),
+           });
+       }
     if (name == "Artist Portfolio Platform") {
         return vbox({
             BulletPoints("Built and deployed a full-stack personal platform for an independent artist, unifying music, merchandise, blog, and donation features into a single site using React 19, TypeScript, Vite, and Tailwind CSS, hosted on Vercel"),
@@ -25,7 +41,7 @@ Element ProjectDetailPoints(std::string name)
             BulletPoints("Developed interactive exploration tools with React, Zustand, and Tailwind, supporting player search, team/decade filtering, network-depth exploration, and graph-based metrics such as connectivity")
         });
     }
-    if (name == "Basic Google Drive") {
+    if (name == "Google Drive Clone") {
         return vbox({
             BulletPoints("Developed a full-stack file storage application using Node.js, Express, and PostgreSQL (via Prisma ORM) to efficiently manage user data and complex file hierarchies."),
             BulletPoints("Integrated Cloudinary API for scalable cloud storage, enabling real-time uploads, folder management, and automatic categorization of assets into photos, videos, and documents."),
@@ -81,7 +97,7 @@ Element ProjectDetailPoints(std::string name)
     return text("");
 }
 
-Element ProjectDetails(std::string name, std::string date, std::string preview, std::string src, std::string stack) 
+Element ProjectDetails(std::string name, std::string date, std::string preview, std::string src, std::string stack)
 {
     return vbox
         ({
@@ -115,36 +131,40 @@ Element ProjectDetails(std::string name, std::string date, std::string preview, 
 Element Projects(int proj_tab) {
 
     std::string name, date, preview, src, stack;
-    proj_tab = ((proj_tab % 6) + 6) % 6;
+    proj_tab = ((proj_tab % 8) + 8) % 8;
 
     switch (proj_tab) {
         case 0: name = "NBA Network" ; date = "August 2026" ; preview = "https://nba-network.vercel.app/" ; src = "https://github.com/yogi1308/nba-network" ; stack = "React | Python | Tailwind | Zustand | Graphology | SigmaJS | Network Theory | NetworkX | ForceAtlas2" ; break;
         case 1: name = "Artist Portfolio Platform" ; date = "July 2026" ; preview = "https://teej01.vercel.app/" ; src = "https://github.com/yogi1308/teej" ; stack = "React | TypeScript | Vite | Tailwind CSS | React Router | Motion | Formspree | Stripe | Vercel | PostgreSQL | ExpressJS | Prisma ORM" ; break;
         case 2: name = "Portfolio TUI" ; date = "January 2026" ; preview = "ssh portfolio@shreetejhadge.dev" ; src = "https://github.com/yogi1308/terminal-dot-portfolio-TUI" ; stack = "C++ | CMake | Microsoft Azure | Github Actions" ; break;
-        case 3: name = "Basic Google Drive" ; date = "December 2025" ; preview = "https://file-uploader-orpin.vercel.app/" ; src = "https://github.com/yogi1308/basic-google-drive" ; stack = "Node.js | Express | PostgreSQL | Prisma ORM | ejs | Cloudinary" ; break;
-        // case 4: name = "Git Gemini Automation Shell Script" ; date = "November 2025" ; preview = "N/A" ; src = "https://github.com/yogi1308/shell-scripts" ; stack = "Bash Script | Gemini API | Git" ; break;
-        case 4: name = "CLI Art Generator" ; date = "November 2025" ; preview = "N/A" ; src = "https://github.com/yogi1308/cli-art" ; stack = "Python | OpenCV | Pillow | Colorama" ; break; 
-        // case 6: name = "Resume/CV Builder" ; date = "June 2025" ; preview = "https://sunny-fudge-81c254.netlify.app/" ; src = "https://github.com/yogi1308/cv-application" ; stack = "React.js | HTML | CSS | Vite" ; break; 
-        case 5: name = "Battleship" ; date = "May 2025" ; preview = "https://yogi1308.github.io/battleship/" ; src = "https://github.com/yogi1308/battleship" ; stack = "JavaScript | HTML | CSS | Webpack | Jest | TDD | Babel" ; break; 
+        case 3: name = "Google Drive Clone" ; date = "December 2025" ; preview = "https://file-uploader-orpin.vercel.app/" ; src = "https://github.com/yogi1308/basic-google-drive" ; stack = "Node.js | Express | PostgreSQL | Prisma ORM | ejs | Cloudinary" ; break;
+        case 4: name = "Ray Tracer" ; date = "October 2026" ; preview = "N/A" ; src = "https://github.com/yogi1308/basic-google-drive" ; stack = "C | MakeFIle | Graphics Programming | Linear Algebra" ; break;
+        case 5: name = "Chip-8 Emulator" ; date = "October 2026" ; preview = "N/A" ; src = "https://github.com/yogi1308/basic-google-drive" ; stack = "C | MakeFIle | Raylib | Emulation | Computer Architecture | Low-Level Programming" ; break;
+        // case 5: name = "Git Gemini Automation Shell Script" ; date = "November 2025" ; preview = "N/A" ; src = "https://github.com/yogi1308/shell-scripts" ; stack = "Bash Script | Gemini API | Git" ; break;
+        case 6: name = "CLI Art Generator" ; date = "November 2025" ; preview = "N/A" ; src = "https://github.com/yogi1308/cli-art" ; stack = "Python | OpenCV | Pillow | Colorama" ; break;
+        // case 6: name = "Resume/CV Builder" ; date = "June 2025" ; preview = "https://sunny-fudge-81c254.netlify.app/" ; src = "https://github.com/yogi1308/cv-application" ; stack = "React.js | HTML | CSS | Vite" ; break;
+        case 7: name = "Battleship" ; date = "May 2025" ; preview = "https://yogi1308.github.io/battleship/" ; src = "https://github.com/yogi1308/battleship" ; stack = "JavaScript | HTML | CSS | Webpack | Jest | TDD | Babel" ; break;
     }
 
     std::string my_tabs[] = {
-        "NBA Network", 
-        "Artist Portfolio Platform", 
-        "Portfolio TUI", 
-        "Basic Google Drive",
-        // "Git Gemini Automation Shell Script", 
-        "CLI Art Generator", 
+        "NBA Network",
+        "Artist Portfolio Platform",
+        "Portfolio TUI",
+        "Google Drive Clone",
+        "Ray Tracer",
+        "Chip-8 Emulator",
+        // "Git Gemini Automation Shell Script",
+        "CLI Art Generator",
         // "Resume/CV Builder"
         "Battleship"
     };
 
     return hbox
     ({
-        Sidebar(my_tabs, proj_tab, 6),
+        Sidebar(my_tabs, proj_tab, 8),
         separatorEmpty(),
         separator(),
         separatorEmpty(),
-        ProjectDetails(name, date, preview, src, stack) | flex 
+        ProjectDetails(name, date, preview, src, stack) | flex
     });
 }

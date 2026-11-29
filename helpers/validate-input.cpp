@@ -19,7 +19,7 @@ bool validate_input(const std::string& name, const std::string& email, const std
         status_color = Color::Red;
         return false;
     }
-    
+
     status_msg = "Sending...";
     status_color = Color::Green;
     return true;
