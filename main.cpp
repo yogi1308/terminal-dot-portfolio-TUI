@@ -4,7 +4,6 @@
 #include "ftxui/component/event.hpp"
 
 #include <thread>
-#include <chrono>
 
 #include "tabs/about-me.cpp"
 #include "tabs/experience.cpp"

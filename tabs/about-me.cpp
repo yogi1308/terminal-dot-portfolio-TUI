@@ -19,7 +19,8 @@ Element Skills()
                 text("[ languages ] ") | color(accent),
                 flexbox
                 ({
-                    text("C++ ") | color(Color::Default),
+                    text("C ") | color(Color::Default),
+                    BulletPoints("C++  "),
                     BulletPoints("Python  "),
                     BulletPoints("Java  "),
                     BulletPoints("JavaScript  "),
@@ -32,30 +33,46 @@ Element Skills()
                 flexbox
                 ({
                     text("ReactJS ") | color(Color::Default),
-                    BulletPoints("TailWindCSS  "),
+                    BulletPoints("TailwindCSS  "),
                     BulletPoints("HTML  "),
-                    BulletPoints("CSS  ")
+                    BulletPoints("CSS  "),
+                    BulletPoints("Zustand ")
                 }, FlexboxConfig().Set(FlexboxConfig::Wrap::Wrap))
             }), separatorEmpty(),
             hbox
             ({
-                text("[  backend  ] ") | color(accent),
+                text("[ backend   ] ") | color(accent),
                 flexbox
                 ({
                     text("NodeJS ") | color(Color::Default),
                     BulletPoints("ExpressJS  "),
                     BulletPoints("PostgreSQL  "),
-                    BulletPoints("Prisma ORM  ")
+                    BulletPoints("Prisma ORM  "),
+                    BulletPoints("API Integration  ")
                 }, FlexboxConfig().Set(FlexboxConfig::Wrap::Wrap))
             }), separatorEmpty(),
             hbox
             ({
-                text("[   tools   ] ") | color(accent),
+                text("[ systems   ] ") | color(accent),
+                flexbox
+                ({
+                    text("Systems Programming ") | color(Color::Default),
+                    BulletPoints("Computer Architecture  "),
+                }, FlexboxConfig().Set(FlexboxConfig::Wrap::Wrap))
+            }), separatorEmpty(),
+            hbox
+            ({
+                text("[ tools     ] ") | color(accent),
                 flexbox
                 ({
                     text("Git ") | color(Color::Default),
                     BulletPoints("Linux  "),
-                    BulletPoints("Window  ")
+                    BulletPoints("Windows  "),
+                    BulletPoints("CMake  "),
+                    BulletPoints("GitHub Actions  "),
+                    BulletPoints("Azure  "),
+                    BulletPoints("Jest"),
+                    BulletPoints("Bash")
                 }, FlexboxConfig().Set(FlexboxConfig::Wrap::Wrap))
             })
         })
@@ -101,6 +118,6 @@ ftxui::Element AboutMe()
             Skills()
         }),
         text(""),
-        paragraph("Hey, I'm Shreetej Hadge. I'm currently a Computer Science Student at Arizona State University in my Sophomore Year. I am highly passionate about building cool software, and learning more about the vast, endless field of Computer Science and Software Engineering. For now, I am deep into the world of web dev, while polishing my Java, Python, and C/C++ skills. I am also highly interested in Data Science (especially Sports Analytics), and Embedded Systems.... I'm no expert here, but I'm curious and wish to learn more about them.\nWhen I'm not on my computer, I spend my time swimming, watching basketball, catching up to the latest shows and movies and reading some manga. My goal is to simply build cool stuff and do cool things") | color(Color::Default)
+        paragraph("YOOOOO!!!!👋, I'm Shreetej Hadge. I'm currently a Computer Science Student at Arizona State University in my Junior Year. I like building cool projects, and learning more about the vast, endless field of Computer Science and Software Engineering. Currently, I am working a lot with C and also studying about machine learning while doing some web dev from time to time. I am also highly interested in Systems Programming, Embedded Systems, and Data Science (especially Sports Analytics).\n\nWhen I am not working most of my time goes in my .dotfiles and playing with my configs, exploring cool projects, trying out tools and interesting projects.\n\nApart from that when I'm not on my computer, I spend my time swimming, watching basketball, catching up to the latest shows and movies and reading some manga. My goal is to simply build cool stuff and do cool things") | color(Color::Default)
     });
 }
