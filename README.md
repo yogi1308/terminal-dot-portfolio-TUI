@@ -1,6 +1,6 @@
 # Terminal Portfolio TUI
 
-A Text-Based User Interface (TUI) portfolio built in C++ and hosted on a hardened Azure Linux server. It allows anyone to view my resume and projects instantly via SSH, with zero installation required.
+A Text-Based User Interface (TUI) portfolio built in C++ and hosted on a Azure Linux server. It allows anyone to view my resume and projects instantly via SSH, with zero installation required.
 
 ##  Live Demo
 
