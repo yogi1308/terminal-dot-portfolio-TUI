@@ -70,7 +70,7 @@ Element Skills()
                     BulletPoints("Windows  "),
                     BulletPoints("CMake  "),
                     BulletPoints("GitHub Actions  "),
-                    BulletPoints("Azure  "),
+                    BulletPoints("Oracle  "),
                     BulletPoints("Jest"),
                     BulletPoints("Bash")
                 }, FlexboxConfig().Set(FlexboxConfig::Wrap::Wrap))

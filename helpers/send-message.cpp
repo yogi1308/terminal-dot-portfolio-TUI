@@ -9,7 +9,7 @@ bool send_message(std::string name, std::string email, std::string message) {
         "curl",
         "--silent",
         "--output", "/dev/null",
-        "-H", "Referer: https://yogi-portfolio.eastus.cloudapp.azure.com",
+        "-H", "Referer: https://shreetejhadge.dev",
         "--data-urlencode", "name=" + name,
         "--data-urlencode", "email=" + email,
         "--data-urlencode", "message=" + message,

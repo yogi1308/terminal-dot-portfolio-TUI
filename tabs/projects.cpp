@@ -88,9 +88,9 @@ Element ProjectDetailPoints(std::string name)
     {
         return vbox({
             BulletPoints("Developed an interactive Terminal User Interface (TUI) portfolio using C++ and the FTXUI library, featuring keyboard-driven navigation and a responsive layout."),
-            BulletPoints("Made the TUI accessible globally by serving it via ssh and hosting it on a custom configured Microsoft Azure Virtual Machine"),
+            BulletPoints("Made the TUI accessible globally by serving it via ssh and hosting it on a custom configured Oracle Virtual Machine"),
             BulletPoints("Integrated a functional contact form with input validation and asynchronous message dispatching using cURL and std::thread to maintain UI responsiveness."),
-            BulletPoints("Configured GitHub Actions to automatically build the C++/CMake binary and deploy updates to the Azure VM on push, ensuring the live SSH-accessible portfolio stays up to date.")
+            BulletPoints("Configured GitHub Actions to automatically build the C++/CMake binary and deploy updates to the Oracle VM on push, ensuring the live SSH-accessible portfolio stays up to date.")
         });
     }
     return text("");
@@ -135,7 +135,7 @@ Element Projects(int proj_tab) {
     switch (proj_tab) {
         case 0: name = "NBA Network" ; date = "August 2026" ; preview = "https://nba-network.vercel.app/" ; src = "https://github.com/yogi1308/nba-network" ; stack = "React | Python | Tailwind | Zustand | Graphology | SigmaJS | Network Theory | NetworkX | ForceAtlas2" ; break;
         case 1: name = "Artist Portfolio Platform" ; date = "July 2026" ; preview = "https://teej01.vercel.app/" ; src = "https://github.com/yogi1308/teej" ; stack = "React | TypeScript | Vite | Tailwind CSS | React Router | Motion | Formspree | Stripe | Vercel | PostgreSQL | ExpressJS | Prisma ORM" ; break;
-        case 2: name = "Portfolio TUI" ; date = "January 2026" ; preview = "ssh portfolio@shreetejhadge.dev" ; src = "https://github.com/yogi1308/terminal-dot-portfolio-TUI" ; stack = "C++ | CMake | Microsoft Azure | Github Actions" ; break;
+        case 2: name = "Portfolio TUI" ; date = "January 2026" ; preview = "ssh portfolio@shreetejhadge.dev" ; src = "https://github.com/yogi1308/terminal-dot-portfolio-TUI" ; stack = "C++ | CMake | Oracle | Github Actions" ; break;
         case 3: name = "Google Drive Clone" ; date = "December 2025" ; preview = "https://file-uploader-orpin.vercel.app/" ; src = "https://github.com/yogi1308/basic-google-drive" ; stack = "Node.js | Express | PostgreSQL | Prisma ORM | ejs | Cloudinary" ; break;
         case 4: name = "Ray Tracer" ; date = "October 2026" ; preview = "N/A" ; src = "https://github.com/yogi1308/ray-tracer" ; stack = "C | MakeFIle | Graphics Programming | Linear Algebra" ; break;
         case 5: name = "Chip-8 Emulator" ; date = "October 2026" ; preview = "N/A" ; src = "https://github.com/yogi1308/chip-8-emulator" ; stack = "C | MakeFIle | Raylib | Emulation | Computer Architecture | Low-Level Programming" ; break;
