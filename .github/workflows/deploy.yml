@@ -24,9 +24,9 @@ jobs:
     - name: Copy binary to server
       uses: appleboy/scp-action@v1
       with:
-        host: ${{ secrets.SSH_HOST }}
+        host: ${{ secrets.AZURE_HOST }}
         username: ubuntu
-        key: ${{ secrets.SSH_KEY }}
+        key: ${{ secrets.AZURE_KEY }}
         port: 22
         source: "build/portfolio"
         target: "/home/ubuntu/deploy_temp"
