@@ -7,16 +7,13 @@ on:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-22.04
-    
+
     steps:
-    # 1. Checkout Code
     - uses: actions/checkout@v4
 
-    # 2. Install CMake
     - name: Install dependencies
       run: sudo apt-get update && sudo apt-get install -y cmake g++
 
-    # 3. Build the Binary
     - name: Build TUI
       run: |
         mkdir build
@@ -24,38 +21,26 @@ jobs:
         cmake ..
         make
 
-    # 4. Upload to Server
-    - name: Copy binary to Server
-      uses: appleboy/scp-action@master
+    - name: Copy binary to server
+      uses: appleboy/scp-action@v1
       with:
-        host: ${{ secrets.AZURE_HOST }}
-        username: azureuser
-        key: ${{ secrets.AZURE_KEY }}
+        host: ${{ secrets.SSH_HOST }}
+        username: ubuntu
+        key: ${{ secrets.SSH_KEY }}
         port: 22
         source: "build/portfolio"
-        target: "/home/azureuser/deploy_temp"
+        target: "/home/ubuntu/deploy_temp"
         strip_components: 1
 
-    # 5. Install on Server
-    - name: Install and Restart
-      uses: appleboy/ssh-action@master
+    - name: Install and restart
+      uses: appleboy/ssh-action@v1
       with:
-        host: ${{ secrets.AZURE_HOST }}
-        username: azureuser
-        key: ${{ secrets.AZURE_KEY }}
+        host: ${{ secrets.SSH_HOST }}
+        username: ubuntu
+        key: ${{ secrets.SSH_KEY }}
         port: 22
         script: |
-          # 1. Safety: Kill any old ghost processes on 2222 (Just in case)
-          sudo fuser -k 2222/tcp || true
-
-          # 2. Forcefully replace the binary
-          # 'install' is atomic and safe even if the file is in use
-          sudo install -m 755 /home/azureuser/deploy_temp/portfolio /usr/local/bin/portfolio
-          
-          # 3. Clean up
-          rm -rf /home/azureuser/deploy_temp
-          
-          # 4. Reset: Kill active sessions so users see the new version immediately
+          sudo install -m 755 /home/ubuntu/deploy_temp/portfolio /usr/local/bin/portfolio
+          rm -rf /home/ubuntu/deploy_temp
           sudo pkill -u portfolio || true
-          
-          echo "✅ Successfully deployed and reset active sessions."
+          echo "Deployed."
