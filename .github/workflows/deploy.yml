@@ -11,8 +11,9 @@ jobs:
     steps:
     - uses: actions/checkout@v4
 
-    - name: Install dependencies
-      run: sudo apt-get update && sudo apt-get install -y cmake g++
+    # fine for first run and from time to time to update but not needed every time
+    # - name: Install dependencies
+    #   run: sudo apt-get update && sudo apt-get install -y cmake g++
 
     - name: Build TUI
       run: |
