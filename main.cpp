@@ -1,6 +1,7 @@
 #include <ftxui/component/component.hpp>          // Import component logic (Renderer, Buttons, etc.)
 #include <ftxui/component/screen_interactive.hpp> // Import the engine that manages the terminal window
 #include <ftxui/dom/elements.hpp>                 // Import visual elements (text, border, vbox, filler)
+#include <ftxui/screen/terminal.hpp>
 #include "ftxui/component/event.hpp"
 
 #include <thread>
@@ -33,6 +34,8 @@ Element blinker(bool is_visible) {
 
 int main()
 {
+    Terminal::SetColorSupport(Terminal::Color::TrueColor);
+
     bool show_blinker = true;
     bool show_contact_form = false;
     int tab_index{0}, exp_tab{0}, proj_tab{0}, contact_tab{0};
