@@ -21,6 +21,11 @@ jobs:
         path: build
         key: ${{ runner.os }}-ubuntu-22.04-cmake-${{ hashFiles('CMakeLists.txt') }}
 
+    - name: Build TUI
+      run: |
+        cmake -S . -B build
+        cmake --build build --parallel 2
+
     - name: Copy binary to server
       uses: appleboy/scp-action@v1
       with:
