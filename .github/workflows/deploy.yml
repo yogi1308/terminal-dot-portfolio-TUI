@@ -49,3 +49,4 @@ jobs:
           rm -rf /home/ubuntu/deploy_temp
           sudo pkill -u portfolio || true
           echo "Deployed."
+          
