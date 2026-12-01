@@ -15,12 +15,11 @@ jobs:
     # - name: Install dependencies
     #   run: sudo apt-get update && sudo apt-get install -y cmake g++
 
-    - name: Build TUI
-      run: |
-        mkdir build
-        cd build
-        cmake ..
-        make
+    - name: Cache CMake build
+      uses: actions/cache@v4
+      with:
+        path: build
+        key: ${{ runner.os }}-ubuntu-22.04-cmake-${{ hashFiles('CMakeLists.txt') }}
 
     - name: Copy binary to server
       uses: appleboy/scp-action@v1
