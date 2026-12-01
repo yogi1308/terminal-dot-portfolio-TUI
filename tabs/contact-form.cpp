@@ -20,7 +20,7 @@ auto contact_form_container = Container::Vertical({
 Element ContactForm(Component name_comp, Component email_comp, Component message_comp, std::string status_message, Color status_color) {
     
     auto arrow_style = [&](Component comp) {
-        auto visual = text("> ") | color(Color::RGB(77, 163, 255));
+        auto visual = text("> ") | color(Color::RGB(2, 174, 240));
         if (comp->Focused()) {
             return visual | blink; 
         }
@@ -35,7 +35,7 @@ Element ContactForm(Component name_comp, Component email_comp, Component message
     };
 
     return vbox({
-        text("send me a message") | bold | color(Color::RGB(77, 163, 255)),
+        text("send me a message") | bold | color(Color::RGB(2, 174, 240)),
         separator(),
         separatorEmpty(),
         vbox({

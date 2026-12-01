@@ -27,7 +27,7 @@ int get_min_height(int current_width) {
 }
 
 Element blinker(bool is_visible) {
-    return is_visible ? text("█") | color(Color::RGB(77, 163, 255)) : text(" ");
+    return is_visible ? text("█") | color(Color::RGB(2, 174, 240)) : text(" ");
 }
 
 
@@ -102,12 +102,37 @@ int main()
         else if (event == Event::Character('e') && !show_contact_form){tab_index = 1; return true;}
         else if (event == Event::Character('p') && !show_contact_form){tab_index = 2; return true;}
         else if (event == Event::Character('c') && !show_contact_form){tab_index = 3; return true;}
+        else if (event == Event::Character('h') && !show_contact_form){
+            tab_index -= 1;
+            if (tab_index == -1) {
+                tab_index = 3;
+            }
+            return true;
+        }
+        else if (event == Event::Character('l') && !show_contact_form){tab_index = (tab_index + 1) % 4; return true;}
+        else if (event == Event::TabReverse && !show_contact_form){
+            tab_index -= 1;
+            if (tab_index == -1) {
+                tab_index = 3;
+            }
+            return true;
+        }
+        else if (event == Event::Tab && !show_contact_form){tab_index = (tab_index + 1) % 4; return true;}
+            
         else if (event == Event::ArrowUp && tab_index == 1 && !show_contact_form) {exp_tab--;}
         else if (event == Event::ArrowDown && tab_index == 1 && !show_contact_form) {exp_tab++;}
         else if (event == Event::ArrowUp && tab_index == 2 && !show_contact_form) {proj_tab--;}
         else if (event == Event::ArrowDown && tab_index == 2 && !show_contact_form) {proj_tab++;}
         else if (event == Event::ArrowUp && tab_index == 3 && !show_contact_form) {contact_tab--;}
         else if (event == Event::ArrowDown && tab_index == 3 && !show_contact_form) {contact_tab++;}
+
+        else if (event == Event::Character('k') && tab_index == 1 && !show_contact_form) {exp_tab--;}
+        else if (event == Event::Character('j') && tab_index == 1 && !show_contact_form) {exp_tab++;}
+        else if (event == Event::Character('k') && tab_index == 2 && !show_contact_form) {proj_tab--;}
+        else if (event == Event::Character('j') && tab_index == 2 && !show_contact_form) {proj_tab++;}
+        else if (event == Event::Character('k') && tab_index == 3 && !show_contact_form) {contact_tab--;}
+        else if (event == Event::Character('j') && tab_index == 3 && !show_contact_form) {contact_tab++;}
+
         else if (event == Event::Return && tab_index == 3 && !show_contact_form) {show_contact_form = true; return true;}
         else if (event == Event::Escape && show_contact_form) {show_contact_form = false; return true;}
         else if (event == Event::Special({19}) && show_contact_form) {

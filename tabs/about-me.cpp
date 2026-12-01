@@ -7,7 +7,7 @@ using namespace ftxui;
 
 Element Skills()
 {
-    auto accent = Color::RGB(77, 163, 255);
+    auto accent = Color::RGB(2, 174, 240);
     return vbox
     ({
         text("Skills") | color(accent) | bold,
@@ -114,7 +114,7 @@ ftxui::Element AboutMe()
     ({
         hbox
         ({
-            RenderLines(name_ascii) | color(Color::RGB(77, 163, 255)),
+            RenderLines(name_ascii) | color(Color::RGB(2, 174, 240)),
             Skills()
         }),
         text(""),

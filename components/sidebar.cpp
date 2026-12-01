@@ -7,9 +7,9 @@ using namespace ftxui;
 inline Element Sidebar_Active_Tab(std::string tab) {
     tab = "  " + tab + "  ";
     // if (tab == "  Git Gemini Automation Shell Script  ") {
-    //     return vbox({text("  Git Gemini Automation"), text("  Shell Script")}) | bgcolor(Color::RGB(77, 163, 255)) | color(Color::Black); 
+    //     return vbox({text("  Git Gemini Automation"), text("  Shell Script")}) | bgcolor(Color::RGB(2, 174, 240)) | color(Color::Black); 
     // }
-    return hbox({text(tab)}) | bgcolor(Color::RGB(77, 163, 255)) | color(Color::Black);
+    return hbox({text(tab)}) | bgcolor(Color::RGB(2, 174, 240)) | color(Color::Black);
 }
 
 inline Element Sidebar_Inactive_Tab(std::string tab) {

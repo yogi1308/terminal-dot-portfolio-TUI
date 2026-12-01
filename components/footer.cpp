@@ -17,15 +17,15 @@ Element FooterElement(std::string controls, std::string values)
 Element Footer(std::string tab) {
     if (tab == "about me")
     {
-        return flexbox({FooterElement("q ", "quit")}, FlexboxConfig().Set(FlexboxConfig::JustifyContent::SpaceEvenly));
+        return flexbox({FooterElement("a/e/p/c ", "jump tabs"), FooterElement("h/l, tab/shift+tab ", "cycle tabs"), FooterElement("q ", "quit")}, FlexboxConfig().Set(FlexboxConfig::JustifyContent::SpaceEvenly));
     }
     else if (tab == "experience" || tab == "projects")
     {
-        return flexbox({FooterElement("↑/↓ ", "navigate"), FooterElement("q ", "quit")}, FlexboxConfig().Set(FlexboxConfig::JustifyContent::SpaceEvenly));
+        return flexbox({FooterElement("j/k, ↓/↑ ", "navigate"), FooterElement("a/e/p/c ", "jump tabs"), FooterElement("h/l, tab/shift+tab ", "cycle tabs"), FooterElement("q ", "quit")}, FlexboxConfig().Set(FlexboxConfig::JustifyContent::SpaceEvenly));
     }
     else if (tab == "contact me")
     {
-        return flexbox({FooterElement("↑/↓ ", "navigate"), FooterElement("enter ", "select"), FooterElement("q ", "quit")}, FlexboxConfig().Set(FlexboxConfig::JustifyContent::SpaceEvenly));
+        return flexbox({FooterElement("enter ", "select"), FooterElement("j/k, ↓/↑ ", "navigate"), FooterElement("a/e/p/c ", "jump tabs"), FooterElement("h/l, tab/shift+tab ", "cycle tabs"), FooterElement("q ", "quit")}, FlexboxConfig().Set(FlexboxConfig::JustifyContent::SpaceEvenly));
     }
     else if (tab == "contact form")
     {
